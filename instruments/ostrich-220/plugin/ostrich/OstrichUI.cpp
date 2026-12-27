@@ -112,8 +112,16 @@ public:
 	OstrichUI()
 		// DPF scales for the desktop itself and keeps the aspect ratio; everything below
 		// draws in design units scaled to whatever size the window has.
+#ifdef DISTRHO_OS_MAC
+		// DPF makes the window at the default size times the screen's scale; the constructor
+		// that scales would multiply once more (a Retina screen: twice the size).
+		: UI()
+	{
+		setGeometryConstraints(DISTRHO_UI_DEFAULT_WIDTH, DISTRHO_UI_DEFAULT_HEIGHT, true, true, false);
+#else
 		: UI(DISTRHO_UI_DEFAULT_WIDTH, DISTRHO_UI_DEFAULT_HEIGHT, true)
 	{
+#endif
 		loadSharedResources();
 		std::memset(&m_panel, 0, sizeof(m_panel));
 		m_bar.place(kMidiIn, kBufferBtn);
