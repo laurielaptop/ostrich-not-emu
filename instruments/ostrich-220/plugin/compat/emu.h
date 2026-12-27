@@ -282,7 +282,9 @@ public:
 	// is no debugger here, so it is always false -- but the calls must compile.
 	bool side_effects_disabled() const { return false; }
 
-	std::string describe_context() const { return std::string("core"); }
+	// A C string, not MAME's std::string: it goes into logerror()'s varargs, and Clang
+	// refuses to pass a std::string there.
+	const char *describe_context() const { return "core"; }
 
 	// Where logerror() goes.  Null by default: the render path must not log.
 	void set_log_callback(std::function<void(const char *)> cb) { m_log = std::move(cb); }

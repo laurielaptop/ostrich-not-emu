@@ -553,23 +553,25 @@ public:
 	bool isnull() const { return !m_fn; }
 
 	// i8x9x declares its eight A/D channel callbacks as devcb_read16::array<8>.  The
-	// nested form is MAME's; the members are only instantiated once the enclosing class
-	// is complete, which is why this compiles from inside it.
-	template <unsigned N> class array
-	{
-	public:
-		array(device_t &owner, u16 dflt = 0)
-			: m_cb{ devcb_read16(owner), devcb_read16(owner), devcb_read16(owner),
-					devcb_read16(owner), devcb_read16(owner), devcb_read16(owner),
-					devcb_read16(owner), devcb_read16(owner) } { }
-		devcb_read16 &operator[](unsigned n) { return m_cb[n]; }
-		const devcb_read16 &operator[](unsigned n) const { return m_cb[n]; }
-	private:
-		devcb_read16 m_cb[N];
-	};
+	// nested form is MAME's; it is defined below, where devcb_read16 is complete: Clang
+	// rejects an array of the enclosing class inside it, GCC does not.
+	template <unsigned N> class array;
 
 private:
 	std::function<u16()> m_fn;
+};
+
+template <unsigned N> class devcb_read16::array
+{
+public:
+	array(device_t &owner, u16 dflt = 0)
+		: m_cb{ devcb_read16(owner), devcb_read16(owner), devcb_read16(owner),
+				devcb_read16(owner), devcb_read16(owner), devcb_read16(owner),
+				devcb_read16(owner), devcb_read16(owner) } { }
+	devcb_read16 &operator[](unsigned n) { return m_cb[n]; }
+	const devcb_read16 &operator[](unsigned n) const { return m_cb[n]; }
+private:
+	devcb_read16 m_cb[N];
 };
 
 class devcb_read8
