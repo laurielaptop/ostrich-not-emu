@@ -1,8 +1,9 @@
 # Shared by all instruments: our DPF fork, as for all LOGAN plugins (DPF-LOGAN.md).
+# Here a fork of it: logan-2 plus one fix, Ableton Live crashed on quit (VST3 IUnitInfo).
 [submodule "third_party/dpf"]
 	path = third_party/dpf
-	url = https://github.com/Helge666/DPF.git
-	branch = logan
+	url = https://github.com/laurielaptop/DPF.git
+	branch = vst3-unit-info-lifetime
 # Ostrich 220: MAME's U-220 devices (fork of eliggett/mame).
 [submodule "third_party/mame"]
 	path = third_party/mame
